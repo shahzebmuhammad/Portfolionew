@@ -1,0 +1,508 @@
+import React, { useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, ExternalLink, Code, Briefcase, User, ChevronDown, Database, Factory, Gem, Wrench, Palette, X, ArrowLeft, CheckCircle } from 'lucide-react';
+
+export default function Portfolio() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [scrollY, setScrollY] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const projects = [
+    {
+      id: 1,
+      title: "Tobacco Industry Management System",
+      shortDesc: "Comprehensive enterprise solution for tobacco processing, inventory tracking, quality control, and regulatory compliance management",
+      tech: ["FileMaker Pro", "Custom Scripts", "Reporting", "Multi-user"],
+      gradient: "from-amber-500 to-orange-600",
+      icon: Factory,
+      fullDescription: "A complete enterprise management system designed specifically for tobacco processing facilities. This solution handles the entire workflow from raw material intake to finished product distribution.",
+      challenges: [
+        "Managing complex regulatory compliance requirements",
+        "Tracking batch processing and quality control metrics",
+        "Real-time inventory management across multiple warehouses",
+        "Generating detailed compliance reports for regulatory bodies"
+      ],
+      features: [
+        "Raw Material Intake & Tracking - Complete traceability from supplier to production",
+        "Batch Processing Management - Track each batch through all production stages",
+        "Quality Control Module - Automated testing schedules and results tracking",
+        "Inventory Management - Real-time stock levels across multiple locations",
+        "Regulatory Compliance - Automated reporting for government regulations",
+        "Production Scheduling - Optimize production based on orders and capacity",
+        "Multi-warehouse Distribution - Track finished goods across distribution network",
+        "Custom Reporting Dashboard - Real-time KPIs and production metrics"
+      ],
+      images: [
+        { title: "Dashboard Overview", color: "bg-gradient-to-br from-amber-600 to-orange-700" },
+        { title: "Batch Processing Interface", color: "bg-gradient-to-br from-orange-600 to-red-700" },
+        { title: "Quality Control Module", color: "bg-gradient-to-br from-yellow-600 to-amber-700" },
+        { title: "Inventory Tracking", color: "bg-gradient-to-br from-amber-700 to-orange-800" }
+      ]
+    },
+    {
+      id: 2,
+      title: "Jewelry Business Management",
+      shortDesc: "Complete jewelry store management system with inventory tracking, customer orders, pricing calculations, and invoicing",
+      tech: ["FileMaker", "Inventory Management", "CRM", "Invoice System"],
+      gradient: "from-purple-500 to-pink-500",
+      icon: Gem,
+      fullDescription: "An all-in-one business management solution for jewelry retailers and manufacturers. Handles everything from inventory management to customer orders, pricing, and invoicing with specialized features for the jewelry industry.",
+      challenges: [
+        "Managing complex product variations (metal types, stone sizes, designs)",
+        "Accurate pricing calculations based on material costs and labor",
+        "Tracking custom orders with multiple production stages",
+        "Managing customer relationships and order history"
+      ],
+      features: [
+        "Product Catalog Management - Detailed tracking of jewelry items with images",
+        "Metal & Stone Inventory - Track precious metals and gemstones by weight/carat",
+        "Dynamic Pricing Calculator - Automatic pricing based on materials and labor",
+        "Custom Order Management - Track bespoke jewelry from design to delivery",
+        "Customer Relationship Module - Complete customer history and preferences",
+        "Invoice & Payment Tracking - Professional invoicing with payment schedules",
+        "Repair & Service Tracking - Manage jewelry repairs and maintenance",
+        "Sales Reporting - Detailed analytics on sales, inventory turnover, and profitability"
+      ],
+      images: [
+        { title: "Product Catalog", color: "bg-gradient-to-br from-purple-600 to-pink-700" },
+        { title: "Order Management", color: "bg-gradient-to-br from-pink-600 to-rose-700" },
+        { title: "Pricing Calculator", color: "bg-gradient-to-br from-purple-700 to-fuchsia-700" },
+        { title: "Customer Portal", color: "bg-gradient-to-br from-fuchsia-600 to-pink-700" }
+      ]
+    },
+    {
+      id: 3,
+      title: "Scaffolding Equipment Tracker",
+      shortDesc: "Industrial scaffolding rental and tracking system with equipment management, project assignments, and maintenance scheduling",
+      tech: ["FileMaker Pro", "Asset Tracking", "Scheduling", "Reports"],
+      gradient: "from-blue-500 to-cyan-500",
+      icon: Wrench,
+      fullDescription: "A comprehensive equipment management system for scaffolding rental companies. Tracks equipment location, condition, rental status, and maintenance schedules across multiple construction sites.",
+      challenges: [
+        "Real-time tracking of equipment across multiple job sites",
+        "Managing maintenance schedules for safety compliance",
+        "Optimizing equipment allocation and availability",
+        "Accurate billing for rentals and calculating returns"
+      ],
+      features: [
+        "Equipment Inventory Database - Complete catalog of all scaffolding components",
+        "Job Site Assignment - Track which equipment is at which construction site",
+        "Rental Management - Check-out/check-in system with dates and billing",
+        "Maintenance Scheduling - Automated reminders for inspections and repairs",
+        "Safety Compliance Tracking - Inspection records and certification management",
+        "Transport Logistics - Plan and track equipment delivery and pickup",
+        "Availability Calendar - Real-time view of equipment availability",
+        "Financial Reporting - Rental income, equipment utilization, and ROI analysis"
+      ],
+      images: [
+        { title: "Equipment Dashboard", color: "bg-gradient-to-br from-blue-600 to-cyan-700" },
+        { title: "Job Site Tracker", color: "bg-gradient-to-br from-cyan-600 to-sky-700" },
+        { title: "Maintenance Schedule", color: "bg-gradient-to-br from-blue-700 to-indigo-700" },
+        { title: "Rental Calendar", color: "bg-gradient-to-br from-sky-600 to-blue-700" }
+      ]
+    },
+    {
+      id: 4,
+      title: "Color Chart Management System",
+      shortDesc: "Professional color matching and chart management solution for manufacturing and design industries with visual reference tools",
+      tech: ["FileMaker", "Image Management", "Database Design", "Custom UI"],
+      gradient: "from-green-500 to-emerald-500",
+      icon: Palette,
+      fullDescription: "A specialized database system for managing color charts, formulations, and matching processes in manufacturing environments. Includes visual tools for color comparison and formula management.",
+      challenges: [
+        "Organizing thousands of color variations and formulations",
+        "Quick search and matching of existing colors",
+        "Version control for color formulas and updates",
+        "Integration with production and ordering systems"
+      ],
+      features: [
+        "Color Database - Comprehensive library of colors with codes and names",
+        "Visual Color Chart - Interactive digital color charts with zoom and search",
+        "Formula Management - Store and retrieve exact color mixing formulas",
+        "Color Matching Tool - Find closest matches to customer samples",
+        "Image Upload & Reference - Attach photos and reference images to colors",
+        "Batch Management - Track color batches and variations",
+        "Customer Color History - Remember customer preferences and past orders",
+        "Production Integration - Link colors directly to production orders"
+      ],
+      images: [
+        { title: "Color Chart Grid", color: "bg-gradient-to-br from-green-600 to-emerald-700" },
+        { title: "Formula Manager", color: "bg-gradient-to-br from-emerald-600 to-teal-700" },
+        { title: "Matching Interface", color: "bg-gradient-to-br from-teal-600 to-cyan-700" },
+        { title: "Production Orders", color: "bg-gradient-to-br from-green-700 to-lime-700" }
+      ]
+    }
+  ];
+
+  const experience = [
+    {
+      role: "Senior FileMaker Developer",
+      company: "Industrial Solutions",
+      period: "2020 - Present",
+      description: "Developing custom FileMaker solutions for various industries including tobacco, jewelry, and manufacturing",
+      color: "bg-purple-500"
+    },
+    {
+      role: "FileMaker Database Developer",
+      company: "Business Systems Ltd.",
+      period: "2017 - 2020",
+      description: "Built and maintained FileMaker databases for small to medium-sized businesses across multiple sectors",
+      color: "bg-blue-500"
+    },
+    {
+      role: "Junior Database Developer",
+      company: "Tech Consulting",
+      period: "2015 - 2017",
+      description: "Started career developing database solutions and learning FileMaker platform capabilities",
+      color: "bg-cyan-500"
+    }
+  ];
+
+  const skills = [
+    { name: "FileMaker Pro/Advanced", level: 95, color: "bg-blue-500" },
+    { name: "Database Design & Architecture", level: 90, color: "bg-purple-500" },
+    { name: "Custom Scripting & Automation", level: 90, color: "bg-green-500" },
+    { name: "FileMaker Server", level: 85, color: "bg-orange-500" },
+    { name: "Business Process Analysis", level: 88, color: "bg-cyan-500" },
+    { name: "UI/UX Design for FileMaker", level: 85, color: "bg-pink-500" }
+  ];
+
+  const industries = [
+    { name: "Tobacco Industry", icon: Factory },
+    { name: "Jewelry & Retail", icon: Gem },
+    { name: "Construction & Equipment", icon: Wrench },
+    { name: "Manufacturing & Design", icon: Palette }
+  ];
+
+  const ProjectDetailPage = ({ project, onClose }) => {
+    const Icon = project.icon;
+    
+    return (
+      <div className="fixed inset-0 bg-slate-900 z-50 overflow-y-auto">
+        <div className="min-h-screen px-6 py-20">
+          <div className="max-w-5xl mx-auto">
+            {/* Header */}
+            <button 
+              onClick={onClose}
+              className="flex items-center gap-2 text-blue-400 hover:text-blue-300 mb-8 transition-colors"
+            >
+              <ArrowLeft size={20} />
+              Back to Projects
+            </button>
+
+            {/* Project Title */}
+            <div className="mb-12">
+              <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${project.gradient} flex items-center justify-center mb-6`}>
+                <Icon className="text-white" size={40} />
+              </div>
+              <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                {project.title}
+              </h1>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech, i) => (
+                  <span key={i} className="px-4 py-2 bg-slate-800 rounded-full text-sm border border-slate-700">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Overview */}
+            <div className="bg-slate-800/50 rounded-2xl p-8 mb-8 border border-slate-700">
+              <h2 className="text-2xl font-bold mb-4 text-blue-400">Project Overview</h2>
+              <p className="text-gray-300 text-lg leading-relaxed">
+                {project.fullDescription}
+              </p>
+            </div>
+
+            {/* Screenshots Grid */}
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold mb-6 text-blue-400">Interface Screenshots</h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                {project.images.map((img, idx) => (
+                  <div key={idx} className="group relative rounded-xl overflow-hidden border border-slate-700 hover:border-blue-500 transition-all">
+                    <div className={`aspect-video ${img.color} flex items-center justify-center relative`}>
+                      <Database size={48} className="text-white/30" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <p className="text-white font-semibold">{img.title}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-gray-500 text-sm mt-4 italic">
+                * Screenshots are not shown to protect client confidentiality
+              </p>
+            </div>
+
+            {/* Key Features */}
+            <div className="bg-slate-800/50 rounded-2xl p-8 mb-8 border border-slate-700">
+              <h2 className="text-2xl font-bold mb-6 text-blue-400">Key Features</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {project.features.map((feature, idx) => (
+                  <div key={idx} className="flex gap-3">
+                    <CheckCircle size={20} className="text-green-400 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-gray-300">{feature}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Challenges & Solutions */}
+            <div className="bg-slate-800/50 rounded-2xl p-8 mb-8 border border-slate-700">
+              <h2 className="text-2xl font-bold mb-6 text-blue-400">Challenges Solved</h2>
+              <div className="space-y-4">
+                {project.challenges.map((challenge, idx) => (
+                  <div key={idx} className="flex gap-3 items-start">
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                      <span className="text-blue-400 font-bold">{idx + 1}</span>
+                    </div>
+                    <p className="text-gray-300 pt-1">{challenge}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="text-center bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-2xl p-8 border border-blue-500/20">
+              <h3 className="text-2xl font-bold mb-4">Interested in a Similar Solution?</h3>
+              <p className="text-gray-300 mb-6">
+                I can build a custom FileMaker solution tailored to your specific business needs.
+              </p>
+              <a 
+                href="#contact"
+                onClick={onClose}
+                className="inline-block px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+              >
+                Get In Touch
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  if (selectedProject) {
+    return <ProjectDetailPage project={selectedProject} onClose={() => setSelectedProject(null)} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-slate-900/95 backdrop-blur-sm shadow-lg' : ''}`}>
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            &lt;FileMaker Expert /&gt;
+          </div>
+          <div className="flex gap-6">
+            {['About', 'Projects', 'Experience', 'Contact'].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="hover:text-blue-400 transition-colors"
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div className="max-w-4xl text-center">
+          <div className="mb-6 inline-block">
+            <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 p-1 animate-pulse">
+              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center">
+                <Database size={48} className="text-blue-400" />
+              </div>
+            </div>
+          </div>
+          <h1 className="text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            FileMaker Developer
+          </h1>
+          <p className="text-xl text-gray-300 mb-4">
+            Custom Business Solutions & Industrial Database Systems
+          </p>
+          <p className="text-lg text-gray-400 mb-8">
+            Specializing in Tobacco, Jewelry, Scaffolding & Manufacturing Industries
+          </p>
+          <div className="flex gap-4 justify-center mb-12">
+            <a href="#contact" className="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full hover:shadow-lg hover:shadow-blue-500/50 transition-all">
+              Get In Touch
+            </a>
+            <a href="#projects" className="px-8 py-3 border border-blue-500 rounded-full hover:bg-blue-500/10 transition-all">
+              View Projects
+            </a>
+          </div>
+          <div className="flex gap-6 justify-center">
+            <a href="#" className="hover:text-blue-400 transition-colors">
+              <Github size={24} />
+            </a>
+            <a href="#" className="hover:text-blue-400 transition-colors">
+              <Linkedin size={24} />
+            </a>
+            <a href="#" className="hover:text-blue-400 transition-colors">
+              <Mail size={24} />
+            </a>
+          </div>
+          <div className="mt-16 animate-bounce">
+            <ChevronDown size={32} className="mx-auto text-blue-400" />
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">About Me</span>
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-gray-300 text-lg mb-6">
+                I'm a specialized FileMaker developer with extensive experience creating custom database solutions 
+                for industrial and business applications. I transform complex business processes into efficient, 
+                user-friendly FileMaker systems.
+              </p>
+              <p className="text-gray-300 text-lg mb-6">
+                My expertise spans multiple industries, from tobacco processing plants to jewelry boutiques, 
+                construction equipment management to manufacturing color systems. I understand the unique challenges 
+                of each sector and deliver tailored solutions.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                {industries.map((industry, idx) => {
+                  const Icon = industry.icon;
+                  return (
+                    <div key={idx} className="flex items-center gap-3 bg-slate-800/50 rounded-lg p-4 border border-slate-700">
+                      <Icon size={24} className="text-blue-400" />
+                      <span className="text-sm">{industry.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="space-y-4">
+              {skills.map((skill, idx) => (
+                <div key={idx}>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm font-medium">{skill.name}</span>
+                    <span className="text-sm text-gray-400">{skill.level}%</span>
+                  </div>
+                  <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div 
+                      className={`h-full ${skill.color} rounded-full transition-all duration-1000`}
+                      style={{ width: `${skill.level}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6 bg-slate-900/50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Industry Solutions</span>
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {projects.map((project, idx) => {
+              const Icon = project.icon;
+              return (
+                <div 
+                  key={idx}
+                  className="group relative bg-slate-800/50 rounded-2xl p-6 hover:transform hover:scale-105 transition-all duration-300 border border-slate-700 hover:border-blue-500 cursor-pointer"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-r ${project.gradient} opacity-0 group-hover:opacity-10 rounded-2xl transition-opacity`} />
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${project.gradient} flex items-center justify-center mb-4`}>
+                    <Icon className="text-white" size={24} />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
+                  <p className="text-gray-400 mb-4">{project.shortDesc}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 bg-slate-700 rounded-full text-sm">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300">
+                    View Full Details <ExternalLink size={16} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl font-bold mb-12 text-center">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Professional Experience</span>
+          </h2>
+          <div className="space-y-8">
+            {experience.map((exp, idx) => (
+              <div key={idx} className="relative pl-8 border-l-2 border-blue-500">
+                <div className={`absolute -left-3 top-0 w-6 h-6 ${exp.color} rounded-full`} />
+                <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+                  <h3 className="text-2xl font-bold mb-2">{exp.role}</h3>
+                  <div className="flex items-center gap-2 text-blue-400 mb-3">
+                    <Briefcase size={16} />
+                    <span>{exp.company}</span>
+                    <span className="text-gray-500">•</span>
+                    <span className="text-gray-400">{exp.period}</span>
+                  </div>
+                  <p className="text-gray-400">{exp.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 bg-slate-900/50">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">
+            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Let's Build Your Solution</span>
+          </h2>
+          <p className="text-xl text-gray-300 mb-8">
+            Need a custom FileMaker solution for your business? Let's discuss how I can help streamline your operations.
+          </p>
+          <div className="flex gap-4 justify-center">
+            <a href="mailto:your.email@example.com" className="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full hover:shadow-lg hover:shadow-blue-500/50 transition-all inline-flex items-center gap-2">
+              <Mail size={20} />
+              Send Email
+            </a>
+            <a href="#" className="px-8 py-3 border border-blue-500 rounded-full hover:bg-blue-500/10 transition-all inline-flex items-center gap-2">
+              <Linkedin size={20} />
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto text-center text-gray-400">
+          <p>© 2024 FileMaker Developer. Specialized in Industrial & Business Solutions</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
